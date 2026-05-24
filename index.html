@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>З Днем Народження, Тату!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* Базові налаштування */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Канвас для салюту */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Головний екран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+            margin-bottom: 20px;
+            animation: fadeInDown 2s ease;
+        }
+
+        .huge-number {
+            font-size: 15rem;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 0px 30px rgba(255, 154, 158, 0.8));
+            animation: pulse 3s infinite;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 2s ease;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Секція з повідомленням */
+        .message-section {
+            padding: 100px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .message-section h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #00d2ff;
+        }
+
+        .message-section p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* Секція з фактами/причинами */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.3);
+        }
+
+        .reason-card h3 {
+            font-size: 2rem;
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        /* Інтерактивний подарунок */
+        .gift-section {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gift-btn {
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(221, 36, 118, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gift-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(221, 36, 118, 0.6);
+        }
+
+        .hidden-message {
+            display: none;
+            font-size: 2.5rem;
+            font-family: 'Pacifico', cursive;
+            color: #fff;
+            margin-top: 30px;
+            text-shadow: 0 0 15px #ff512f;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Анімації */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Клас для появи при скролі */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .huge-number { font-size: 10rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .message-section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Головний екран -->
+    <header class="hero">
+        <h1>З Днем Народження, Тату!</h1>
+        <div class="huge-number">39</div>
+        <p>Найкращий вік для найкращої людини</p>
+        <div class="scroll-down">⬇</div>
+    </header>
+
+    <!-- Секція з привітанням -->
+    <section class="message-section reveal">
+        <h2>Ти — мій герой і наставник</h2>
+        <p>Тату, 39 років — це лише початок нових великих пригод! Дякую тобі за твою підтримку, за кожну пораду, за твою безмежну любов та терпіння.</p>
+        <p>Ти завжди знаєш, як розсмішити, як допомогти у складну хвилину і як зробити цей світ кращим. Нехай кожен твій день буде наповнений радістю, здоров'ям та успіхами!</p>
+    </section>
+
+    <!-- Секція з картками -->
+    <section class="reasons-grid reveal">
+        <div class="reason-card">
+            <h3>№1</h3>
+            <p>Ти завжди захистиш і підтримаєш, незважаючи ні на що.</p>
+        </div>
+        <div class="reason-card">
+            <h3>Суперсила</h3>
+            <p>Ти вмієш полагодити все на світі (або принаймні робиш вигляд, що вмієш!).</p>
+        </div>
+        <div class="reason-card">
+            <h3>Гумор</h3>
+            <p>Твої жарти — це окремий вид мистецтва, який робить наше життя яскравішим.</p>
+        </div>
+    </section>
+
+    <!-- Інтерактивний сюрприз -->
+    <section class="gift-section reveal">
+        <button class="gift-btn" onclick="openGift()">Відкрити подарунок</button>
+        <div id="surprise-text" class="hidden-message">
+            Я тебе дуже сильно люблю! ❤️<br>Зі святом!
+        </div>
+    </section>
+
+    <script>
+        // Ефект появи елементів при прокручуванні (Scroll Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Виклик при завантаженні
+
+        // Кнопка скролу вниз
+        document.querySelector('.scroll-down').addEventListener('click', () => {
+            window.scrollBy(0, window.innerHeight);
+        });
+
+        // --- Система Конфетті (Сюрприз) ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#f1c40f', '#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#ff9a9e'];
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.r = Math.random() * 8 + 2;
+                this.dx = Math.random() * 10 - 5;
+                this.dy = Math.random() * -10 - 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.tilt = Math.floor(Math.random() * 10) - 10;
+                this.tiltAngleInc = (Math.random() * 0.07) + 0.05;
+                this.tiltAngle = 0;
+            }
+            update() {
+                this.dy += 0.1; // гравітація
+                this.x += this.dx;
+                this.y += this.dy;
+                this.tiltAngle += this.tiltAngleInc;
+                this.tilt = Math.sin(this.tiltAngle) * 15;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.lineWidth = this.r;
+                ctx.strokeStyle = this.color;
+                ctx.moveTo(this.x + this.tilt + this.r, this.y);
+                ctx.lineTo(this.x + this.tilt, this.y + this.tilt + this.r);
+                ctx.stroke();
+            }
+        }
+
+        let animationId;
+
+        function animateConfetti() {
+            animationId = requestAnimationFrame(animateConfetti);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                // Видаляємо частинки, які впали за екран
+                if (particles[i].y > canvas.height) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function openGift() {
+            // Показуємо прихований текст
+            const text = document.getElementById('surprise-text');
+            const btn = document.querySelector('.gift-btn');
+            btn.style.display = 'none';
+            text.style.display = 'block';
+
+            // Створюємо вибух конфетті
+            for (let i = 0; i < 300; i++) {
+                particles.push(new Particle(window.innerWidth / 2, window.innerHeight));
+            }
+            
+            // Якщо анімація ще не запущена, запускаємо
+            if (!animationId) {
+                animateConfetti();
+            }
+        }
+
+        // Оновлення розміру канвасу при зміні розміру вікна
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
+
